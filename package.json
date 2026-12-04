@@ -1,0 +1,16 @@
+{
+  "name": "brew-and-bloom-backend",
+  "version": "1.0.0",
+  "description": "Node.js + Express backend API for the Brew & Bloom 3D Café frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

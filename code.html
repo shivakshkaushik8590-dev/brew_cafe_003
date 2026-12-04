@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew &amp; Bloom — Immersive 3D Café Interior</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#F5EFE5',
+        'deep-forest-green': '#183D32',
+        'coffee-brown': '#795548',
+        'muted-sage': '#A8B5A0',
+        'soft-beige': '#DCCBB5',
+        'primary': '#183D32',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C3EBDB',
+        'on-primary-container': '#002118',
+        'secondary': '#795548',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCF',
+        'on-secondary-container': '#2E150B',
+        'tertiary': '#A8B5A0',
+        'on-tertiary': '#141E10',
+        'tertiary-container': '#D9E7D0',
+        'on-tertiary-container': '#141E10',
+        'surface': '#F5EFE5',
+        'surface-container-lowest': '#FFFBFF',
+        'surface-container-low': '#F6F0E6',
+        'surface-container': '#E8E2D8',
+        'surface-container-high': '#DCCBB5',
+        'on-surface': '#1D1B16',
+        'on-surface-variant': '#49473F',
+        'outline': '#7A776F',
+        'outline-variant': '#CBC6BC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'card-lift': '350ms',
+        'ambient-float': '6000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'ambient-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'ambient-float': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .spatial-stage {
+      perspective: 1400px;
+    }
+
+    .spatial-frame {
+      transform-style: preserve-3d;
+      transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spatial-frame {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Sticky Botanical Navigation (Shell Parity) -->
+  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-6">
+      <a href="../brew-and-bloom-home/BrewAndBloomHome.html#top" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full px-2 py-1">
+        <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center transition-transform duration-state-change group-hover:scale-105">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-primary leading-none" data-design-text-token="title-lg">Brew &amp; Bloom</span>
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Where Every Sip Blooms</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8" aria-label="Primary navigation">
+        <a href="../brew-and-bloom-home/BrewAndBloomHome.html#story" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Our Story</a>
+        <a href="../brew-and-bloom-home/BrewAndBloomHome.html#menu" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Signature Menu</a>
+        <a href="#interior-explorer" class="font-label text-label-lg text-primary underline underline-offset-8 decoration-2" data-design-text-token="label-lg">The Space</a>
+        <a href="../brew-and-bloom-home/BrewAndBloomHome.html#experience" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Experience</a>
+        <a href="../brew-and-bloom-home/BrewAndBloomHome.html#gallery" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Gallery</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#visit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-7 py-3.5 shadow-sm transition-transform transition-colors duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Visit Café</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu-panel" class="hidden md:hidden border-t border-outline-variant/50 bg-surface px-6 py-5">
+      <nav class="flex flex-col gap-4" aria-label="Mobile navigation">
+        <a href="../brew-and-bloom-home/BrewAndBloomHome.html#story" class="font-label text-label-lg text-on-surface py-1" data-design-text-token="label-lg">Our Story</a>
+        <a href="../brew-and-bloom-home/BrewAndBloomHome.html#menu" class="font-label text-label-lg text-on-surface py-1" data-design-text-token="label-lg">Signature Menu</a>
+        <a href="#interior-explorer" class="font-label text-label-lg text-primary py-1" data-design-text-token="label-lg">The Space</a>
+        <a href="../brew-and-bloom-home/BrewAndBloomHome.html#experience" class="font-label text-label-lg text-on-surface py-1" data-design-text-token="label-lg">Experience</a>
+        <a href="../brew-and-bloom-home/BrewAndBloomHome.html#gallery" class="font-label text-label-lg text-on-surface py-1" data-design-text-token="label-lg">Gallery</a>
+        <a href="#visit" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 mt-2">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Visit Café</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Immersive 3D Café Interior Explorer -->
+    <section id="interior-explorer" class="bg-surface pt-10 pb-16 lg:pt-14 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+        <!-- Breadcrumb & Title Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <a href="../brew-and-bloom-home/BrewAndBloomHome.html" class="inline-flex items-center gap-2 font-label text-label-sm uppercase tracking-widest text-secondary hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-sm">Back to Brew &amp; Bloom</span>
+            </a>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance" data-design-text-token="display-lg">
+              Step Inside the Conservatory
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Move through our sunlit botanical café in 3D. Select a zone below or tap a spatial hotspot to inspect materials, lighting, and seating.
+            </p>
+          </div>
+
+          <!-- Ambient Lighting Switcher -->
+          <div class="flex items-center gap-2 rounded-full bg-surface-container-low p-1.5 border border-outline-variant/60 self-start lg:self-auto">
+            <button id="light-morning" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">wb_sunny</span>
+              <span data-design-text-token="label-sm">Morning Sun</span>
+            </button>
+            <button id="light-golden" type="button" class="inline-flex items-center gap-1.5 rounded-full text-on-surface-variant hover:text-primary px-4 py-2 font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tungsten</span>
+              <span data-design-text-token="label-sm">Golden Hour</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Viewport Stage -->
+        <div class="spatial-stage">
+          <div id="spatial-viewport" class="spatial-frame relative overflow-hidden rounded-xl shadow-2xl bg-deep-forest-green min-h-[440px] lg:h-[600px]">
+            <img id="spatial-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBgypiWLa3H8MGJY8BcjYX9fGH1z53QAZfAB9yEIUwp9SsWYJhl4mVkFIejw5CJ-30TMus6I2Kpv_4xrXXPAIEPdTLNep7LqWMnvOX25EzSSxPWr0m8QURTv2A8dBJnXRCcAmUOF42TN3bGBrO-0Y9RlMhINymu5SQwjN55iosM0kI-snREOeX6IdG3HhZYCOScnhTlZx6BTM6NY5GDkGsPX8gns_Gpz2g8FruxYQ1KUKFM5cuByuRoeHMee0K2" alt="3D architectural interior view of Brew and Bloom Conservatory Atrium" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300">
+            <!-- Warm Ambient Lighting Overlay -->
+            <div id="ambient-overlay" class="absolute inset-0 bg-gradient-to-t from-deep-forest-green via-deep-forest-green/85 to-deep-forest-green/20 pointer-events-none transition-colors duration-300" aria-hidden="true"></div>
+
+            <!-- Interactive Spatial Hotspots -->
+            <button type="button" data-hotspot="windows" aria-label="Inspect Arched Conservatory Glass" class="hotspot-btn hidden sm:flex absolute top-[26%] left-[22%] w-10 h-10 rounded-full bg-warm-cream text-primary shadow-lg items-center justify-center ring-4 ring-warm-cream/40 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            </button>
+
+            <button type="button" data-hotspot="counter" aria-label="Inspect Travertine Espresso Bar" class="hotspot-btn hidden sm:flex absolute top-[48%] left-[52%] w-10 h-10 rounded-full bg-warm-cream text-primary shadow-lg items-center justify-center ring-4 ring-warm-cream/40 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            </button>
+
+            <button type="button" data-hotspot="seating" aria-label="Inspect Curved Boucle Seating" class="hotspot-btn hidden sm:flex absolute top-[54%] right-[20%] w-10 h-10 rounded-full bg-warm-cream text-primary shadow-lg items-center justify-center ring-4 ring-warm-cream/40 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            </button>
+
+            <!-- Active Zone & Hotspot Info Overlay -->
+            <div class="relative z-10 h-full min-h-[440px] lg:min-h-[600px] p-6 sm:p-10 flex flex-col justify-between pointer-events-none">
+              <div class="flex items-center justify-between gap-4">
+                <span id="zone-badge" class="inline-flex items-center gap-2 rounded-full bg-deep-forest-green/90 text-on-primary px-4 py-1.5 font-mono text-mono-sm shadow-sm" data-design-text-token="mono-sm">
+                  01 / Conservatory Atrium
+                </span>
+                <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-deep-forest-green/85 text-on-primary px-3.5 py-1.5 font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">3d_rotation</span>
+                  Interactive 3D Tilt
+                </span>
+              </div>
+
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pointer-events-auto">
+                <div class="max-w-xl flex flex-col gap-2">
+                  <h2 id="zone-title" class="font-display text-headline-lg-mobile md:text-headline-lg text-on-primary" data-design-text-token="headline-lg">
+                    Arched Glass &amp; Living Olive Trees
+                  </h2>
+                  <p id="zone-desc" class="font-body text-body-md text-on-primary text-pretty" data-design-text-token="body-md">
+                    Double-height arched windows flood the main atrium with soft daylight, illuminating indoor olive trees, curved cream boucle seating, and warm brass pendant globes.
+                  </p>
+                </div>
+
+                <!-- Hotspot Detail Card -->
+                <div id="hotspot-card" class="rounded-lg bg-surface-container-lowest/95 text-on-surface p-4 shadow-xl max-w-xs w-full">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span id="hotspot-tag" class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Material Detail</span>
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">architecture</span>
+                  </div>
+                  <h3 id="hotspot-title" class="font-headline text-title-md text-primary" data-design-text-token="title-md">Travertine &amp; White Oak</h3>
+                  <p id="hotspot-body" class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">
+                    Honed limestone meets fluted white oak along the central espresso bar for tactile warmth.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Camera Zone Switcher Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+          <button type="button" data-zone="atrium" class="zone-card text-left rounded-lg bg-surface-container-lowest p-3 shadow-sm ring-2 ring-primary transition-transform duration-card-lift hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="aspect-[16/9] w-full overflow-hidden rounded-sm mb-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgypiWLa3H8MGJY8BcjYX9fGH1z53QAZfAB9yEIUwp9SsWYJhl4mVkFIejw5CJ-30TMus6I2Kpv_4xrXXPAIEPdTLNep7LqWMnvOX25EzSSxPWr0m8QURTv2A8dBJnXRCcAmUOF42TN3bGBrO-0Y9RlMhINymu5SQwjN55iosM0kI-snREOeX6IdG3HhZYCOScnhTlZx6BTM6NY5GDkGsPX8gns_Gpz2g8FruxYQ1KUKFM5cuByuRoeHMee0K2" alt="Conservatory Atrium 3D view" class="w-full h-full object-cover">
+            </div>
+            <p class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">01 · Atrium</p>
+            <p class="font-headline text-title-md text-primary" data-design-text-token="title-md">Conservatory Atrium</p>
+          </button>
+
+          <button type="button" data-zone="bar" class="zone-card text-left rounded-lg bg-surface-container-lowest p-3 shadow-sm border border-outline-variant/60 transition-transform duration-card-lift hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="aspect-[16/9] w-full overflow-hidden rounded-sm mb-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBK1quP-WjyisbBR4hMjzWfmw7RXIPQydSVT6aXk42PfhzOtdHBSGHaEgYEwYhkbfq28xg_WyaPcrQP7IPcFXyaHn-Ce_HNuTop2zp5PMIcezVixBzW5W8VvbtYY0yOCJYTNC5mUbVHRYANM2ruIYE9wCiPsWoLbqaU98ovvlEOQ5z6S2vmSY3dAOMfGOOjY4RED6EQcMlhup9WxQnJZIba3ZCcH_HVQGc1gTeSXJY8pm1Vn6syBcV2" alt="Espresso and Botanical Bar 3D view" class="w-full h-full object-cover">
+            </div>
+            <p class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">02 · Coffee Bar</p>
+            <p class="font-headline text-title-md text-primary" data-design-text-token="title-md">Espresso &amp; Botanical Bar</p>
+          </button>
+
+          <button type="button" data-zone="lounge" class="zone-card text-left rounded-lg bg-surface-container-lowest p-3 shadow-sm border border-outline-variant/60 transition-transform duration-card-lift hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="aspect-[16/9] w-full overflow-hidden rounded-sm mb-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDD4J2GpaHNkcFgZ2UvQGDQRbfvY8kETeSUcAYEC291NWjL0SctRbHLNoTZ1DMiqaj_3-2SLbGv5YwZK93wOQBKhUkC7VvMkD90b-dOVTtv7Lf6I3cA3WZdsd4uLINBhOOWB1NrzljKINbgxPiNagJwzMAhy-7tCtjWDDBc08sYNp8ymnKRXvPOAcf0-5a67yEH51lysm2Pwlqm09aKxP8JJSXgw3_z_U_7HsmJbj_v3TqrwKrkHzZG3ki-" alt="Curved Lounge Alcove 3D view" class="w-full h-full object-cover">
+            </div>
+            <p class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">03 · Lounge</p>
+            <p class="font-headline text-title-md text-primary" data-design-text-token="title-md">Curved Lounge Alcove</p>
+          </button>
+
+          <button type="button" data-zone="window" class="zone-card text-left rounded-lg bg-surface-container-lowest p-3 shadow-sm border border-outline-variant/60 transition-transform duration-card-lift hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="aspect-[16/9] w-full overflow-hidden rounded-sm mb-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6QGodsv3YtIS-qJQvWWH2kwKhz0UWFWtj9JV5NxLaJk2_Iel6N0zNJvgjJ-idqfj5FsOiUqHAJZ24DK61rr2ZM0YMKEoh1wSn-EF_7YJcr--yl7SVkKH_JYUKyBZ0vQQc7UWKcT4pAurqZK5rfZ_MNBo4rEOq6BO2o-lbOdFvcwXIwevcnjwbWGGyPKIkuVSAu-w62r_Fh0Hzj3ywlHOn4WqlEwylQFUt5nkVbkVxxNBYxNFuY6FQZJT0Pw" alt="Sunlit Window Counter 3D view" class="w-full h-full object-cover">
+            </div>
+            <p class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">04 · Window Bar</p>
+            <p class="font-headline text-title-md text-primary" data-design-text-token="title-md">Sunlit Window Counter</p>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Architectural Materials & Craft Strip -->
+    <section class="bg-surface-container-low py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="max-w-2xl mb-12 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Tactile Palette</span>
+          <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-primary" data-design-text-token="headline-lg">
+            Crafted from Natural Textures
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="rounded-lg bg-surface-container-lowest p-6 border border-outline-variant/50 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded-full bg-soft-beige text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forest</span>
+            </span>
+            <h3 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Natural White Oak</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Matte-oiled European oak tables and fluted counter paneling bring warmth to every touchpoint.
+            </p>
+          </article>
+
+          <article class="rounded-lg bg-surface-container-lowest p-6 border border-outline-variant/50 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded-full bg-soft-beige text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chair</span>
+            </span>
+            <h3 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Curved Boucle</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Sculptural cream wool-boucle banquettes invite unhurried conversation and quiet reading.
+            </p>
+          </article>
+
+          <article class="rounded-lg bg-surface-container-lowest p-6 border border-outline-variant/50 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded-full bg-soft-beige text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">light</span>
+            </span>
+            <h3 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Warm Brass Pendants</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Custom brushed-brass pendants cast a soft 2700K amber glow as afternoon light fades.
+            </p>
+          </article>
+
+          <article class="rounded-lg bg-surface-container-lowest p-6 border border-outline-variant/50 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded-full bg-soft-beige text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">yard</span>
+            </span>
+            <h3 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Living Botanicals</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Mature olive trees, trailing jasmine, and daily floral stems connect the interior to nature.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Location & Footer (Shell Parity) -->
+  <footer id="visit" class="bg-primary text-on-primary pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-on-primary/15">
+        <div class="lg:col-span-6 flex flex-col justify-between gap-8">
+          <div class="flex flex-col gap-4">
+            <span class="font-label text-label-sm uppercase tracking-widest text-tertiary-container" data-design-text-token="label-sm">Visit the Conservatory</span>
+            <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-primary" data-design-text-token="headline-lg">
+              Brew Slowly. Bloom Beautifully.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase tracking-wider text-tertiary-container" data-design-text-token="label-sm">Address</span>
+              <p class="font-body text-body-md text-on-primary/90" data-design-text-token="body-md">
+                418 Botanical Lane<br>
+                Courtyard District, Portland, OR 97205
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase tracking-wider text-tertiary-container" data-design-text-token="label-sm">Opening Hours</span>
+              <p class="font-mono text-mono-sm text-on-primary/90 tabular-nums" data-design-text-token="mono-sm">
+                Mon–Fri: 7:30 AM – 7:00 PM<br>
+                Sat–Sun: 8:00 AM – 8:00 PM
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase tracking-wider text-tertiary-container" data-design-text-token="label-sm">Contact</span>
+              <p class="font-body text-body-md text-on-primary/90" data-design-text-token="body-md">
+                hello@brewandbloom.cafe<br>
+                <span class="font-mono text-mono-sm tabular-nums">(503) 555-0148</span>
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm uppercase tracking-wider text-tertiary-container" data-design-text-token="label-sm">Social</span>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="../brew-and-bloom-home/BrewAndBloomHome.html" class="inline-flex items-center gap-1.5 rounded-full bg-on-primary/10 px-4 py-2 font-label text-label-sm text-on-primary hover:bg-on-primary/20 transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-sm">Instagram</span>
+                </a>
+                <a href="../brew-and-bloom-home/BrewAndBloomHome.html" class="inline-flex items-center gap-1.5 rounded-full bg-on-primary/10 px-4 py-2 font-label text-label-sm text-on-primary hover:bg-on-primary/20 transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                  <span data-design-text-token="label-sm">TikTok</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative h-full min-h-[320px] rounded-xl bg-surface-container-high text-on-surface overflow-hidden p-6 flex flex-col justify-between shadow-xl">
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 rounded-full bg-surface-container-lowest px-4 py-1.5 font-mono text-mono-sm text-primary shadow-sm" data-design-text-token="mono-sm">
+                45.5231° N, 122.6765° W
+              </span>
+              <span class="rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                Google Maps
+              </span>
+            </div>
+
+            <div class="relative z-10 self-center my-8 flex flex-col items-center gap-2">
+              <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg">
+                <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              </div>
+              <div class="rounded-full bg-surface-container-lowest px-4 py-1.5 shadow-md">
+                <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">Brew &amp; Bloom Flagship</span>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 bg-surface-container-lowest/95 rounded-lg p-4">
+              <div>
+                <p class="font-headline text-title-md text-primary" data-design-text-token="title-md">Courtyard District Flagship</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Complimentary bicycle valet &amp; shaded patio seating</p>
+              </div>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 shadow-sm transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">near_me</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Directions</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-on-primary/75">
+        <p class="font-body text-body-sm" data-design-text-token="body-sm">
+          © 2026 Brew &amp; Bloom Café. Where Every Sip Blooms.
+        </p>
+        <p class="font-label text-label-sm" data-design-text-token="label-sm">
+          Crafted with Specialty Coffee &amp; Botanicals
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="a338077b08d2e8e8===../../images/interior_showcase_3d.jpg|||1107a4261bd2e833===../../images/interior_bar_3d.jpg|||5576fec7507ca192===../../images/interior_lounge_3d.jpg|||ca38760fbac7568a===../../images/interior_window_3d.jpg">
+    (function () {
+      var toggleBtn = document.getElementById('mobile-menu-toggle');
+      var menuPanel = document.getElementById('mobile-menu-panel');
+      if (toggleBtn && menuPanel) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = menuPanel.classList.contains('hidden');
+          menuPanel.classList.toggle('hidden');
+          toggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var zones = {
+        atrium: {
+          badge: '01 / Conservatory Atrium',
+          title: 'Arched Glass & Living Olive Trees',
+          desc: 'Double-height arched windows flood the main atrium with soft daylight, illuminating indoor olive trees, curved cream boucle seating, and warm brass pendant globes.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBgypiWLa3H8MGJY8BcjYX9fGH1z53QAZfAB9yEIUwp9SsWYJhl4mVkFIejw5CJ-30TMus6I2Kpv_4xrXXPAIEPdTLNep7LqWMnvOX25EzSSxPWr0m8QURTv2A8dBJnXRCcAmUOF42TN3bGBrO-0Y9RlMhINymu5SQwjN55iosM0kI-snREOeX6IdG3HhZYCOScnhTlZx6BTM6NY5GDkGsPX8gns_Gpz2g8FruxYQ1KUKFM5cuByuRoeHMee0K2'
+        },
+        bar: {
+          badge: '02 / Espresso & Botanical Bar',
+          title: 'Travertine Counter & Brass Craft',
+          desc: 'Our sculptural travertine and white oak coffee bar pairs a custom brass espresso machine with fresh seasonal florals arranged every morning.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBK1quP-WjyisbBR4hMjzWfmw7RXIPQydSVT6aXk42PfhzOtdHBSGHaEgYEwYhkbfq28xg_WyaPcrQP7IPcFXyaHn-Ce_HNuTop2zp5PMIcezVixBzW5W8VvbtYY0yOCJYTNC5mUbVHRYANM2ruIYE9wCiPsWoLbqaU98ovvlEOQ5z6S2vmSY3dAOMfGOOjY4RED6EQcMlhup9WxQnJZIba3ZCcH_HVQGc1gTeSXJY8pm1Vn6syBcV2'
+        },
+        lounge: {
+          badge: '03 / Curved Lounge Alcove',
+          title: 'Boucle Banquettes & Soft Acoustics',
+          desc: 'Tucked beneath warm plaster arches, curved cream boucle seating and round walnut tables create an intimate setting for unhurried conversation.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDD4J2GpaHNkcFgZ2UvQGDQRbfvY8kETeSUcAYEC291NWjL0SctRbHLNoTZ1DMiqaj_3-2SLbGv5YwZK93wOQBKhUkC7VvMkD90b-dOVTtv7Lf6I3cA3WZdsd4uLINBhOOWB1NrzljKINbgxPiNagJwzMAhy-7tCtjWDDBc08sYNp8ymnKRXvPOAcf0-5a67yEH51lysm2Pwlqm09aKxP8JJSXgw3_z_U_7HsmJbj_v3TqrwKrkHzZG3ki-'
+        },
+        window: {
+          badge: '04 / Sunlit Window Counter',
+          title: 'Courtyard Views & Pour-Over Rituals',
+          desc: 'Floor-to-ceiling glass frames our botanical courtyard while guests watch single-origin pour-overs bloom at the oak window bar.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6QGodsv3YtIS-qJQvWWH2kwKhz0UWFWtj9JV5NxLaJk2_Iel6N0zNJvgjJ-idqfj5FsOiUqHAJZ24DK61rr2ZM0YMKEoh1wSn-EF_7YJcr--yl7SVkKH_JYUKyBZ0vQQc7UWKcT4pAurqZK5rfZ_MNBo4rEOq6BO2o-lbOdFvcwXIwevcnjwbWGGyPKIkuVSAu-w62r_Fh0Hzj3ywlHOn4WqlEwylQFUt5nkVbkVxxNBYxNFuY6FQZJT0Pw'
+        }
+      };
+
+      var hotspots = {
+        windows: {
+          tag: 'Architectural Light',
+          title: 'Arched Conservatory Glass',
+          body: 'Double-height steel-framed arches invite morning sun deep into the café while softening street noise.'
+        },
+        counter: {
+          tag: 'Material Detail',
+          title: 'Travertine & White Oak',
+          body: 'Honed limestone meets fluted white oak along the central espresso bar for tactile warmth.'
+        },
+        seating: {
+          tag: 'Interior Comfort',
+          title: 'Curved Cream Boucle',
+          body: 'Custom-upholstered rounded banquettes encourage lingering over pour-overs and pastries.'
+        }
+      };
+
+      var spatialImg = document.getElementById('spatial-image');
+      var zoneBadge = document.getElementById('zone-badge');
+      var zoneTitle = document.getElementById('zone-title');
+      var zoneDesc = document.getElementById('zone-desc');
+      var zoneButtons = document.querySelectorAll('.zone-card');
+
+      zoneButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-zone');
+          var data = zones[key];
+          if (!data) return;
+          if (spatialImg) spatialImg.src = data.img;
+          if (zoneBadge) zoneBadge.textContent = data.badge;
+          if (zoneTitle) zoneTitle.textContent = data.title;
+          if (zoneDesc) zoneDesc.textContent = data.desc;
+
+          zoneButtons.forEach(function (b) {
+            b.classList.remove('ring-2', 'ring-primary');
+            b.classList.add('border', 'border-outline-variant/60');
+          });
+          btn.classList.remove('border', 'border-outline-variant/60');
+          btn.classList.add('ring-2', 'ring-primary');
+        });
+      });
+
+      var hotspotTag = document.getElementById('hotspot-tag');
+      var hotspotTitle = document.getElementById('hotspot-title');
+      var hotspotBody = document.getElementById('hotspot-body');
+      document.querySelectorAll('.hotspot-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var data = hotspots[btn.getAttribute('data-hotspot')];
+          if (!data) return;
+          if (hotspotTag) hotspotTag.textContent = data.tag;
+          if (hotspotTitle) hotspotTitle.textContent = data.title;
+          if (hotspotBody) hotspotBody.textContent = data.body;
+        });
+      });
+
+      var lightMorning = document.getElementById('light-morning');
+      var lightGolden = document.getElementById('light-golden');
+      var ambientOverlay = document.getElementById('ambient-overlay');
+      if (lightMorning && lightGolden && ambientOverlay) {
+        lightMorning.addEventListener('click', function () {
+          ambientOverlay.className = 'absolute inset-0 bg-gradient-to-t from-deep-forest-green via-deep-forest-green/85 to-deep-forest-green/20 pointer-events-none transition-colors duration-300';
+          lightMorning.className = 'inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-sm transition-colors';
+          lightGolden.className = 'inline-flex items-center gap-1.5 rounded-full text-on-surface-variant hover:text-primary px-4 py-2 font-label text-label-sm transition-colors';
+        });
+        lightGolden.addEventListener('click', function () {
+          ambientOverlay.className = 'absolute inset-0 bg-gradient-to-t from-deep-forest-green via-deep-forest-green/85 to-soft-beige/25 pointer-events-none transition-colors duration-300';
+          lightGolden.className = 'inline-flex items-center gap-1.5 rounded-full bg-secondary text-on-secondary px-4 py-2 font-label text-label-sm transition-colors';
+          lightMorning.className = 'inline-flex items-center gap-1.5 rounded-full text-on-surface-variant hover:text-primary px-4 py-2 font-label text-label-sm transition-colors';
+        });
+      }
+
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var viewport = document.getElementById('spatial-viewport');
+      if (!reducedMotion && viewport) {
+        viewport.addEventListener('mousemove', function (e) {
+          var rect = viewport.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          viewport.style.transform = 'rotateY(' + (x * 4).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg)';
+        });
+        viewport.addEventListener('mouseleave', function () {
+          viewport.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
